@@ -19,7 +19,7 @@ interface Props {
 
 export default function CourseTile({ course }: Props) {
   const palette = PALETTES[course.title.charCodeAt(0) % PALETTES.length];
-  const Icon = (Icons as Record<string, React.ElementType>)[course.icon_name] ?? Icons.BookOpen;
+  const Icon = (Icons as unknown as Record<string, React.ElementType>)[course.icon_name] ?? Icons.BookOpen;
 
   return (
     <motion.article
